@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="display: flex; justify-content: center; align-items: center;">
+    <div style="width: 500px; ; border: none; padding: 60px; box-shadow: 10px 10px 10px 10px grey; border-radius: 5px;">
+        <h1>
+            My Task
+        </h1>
+        <input id="enter" style="width: 80%; height: 30px; border-radius: 5px; border: 1px solid grey;" type="" name=""
+            id="" placeholder="What needs to be done?">
+        <button onclick="taskadd()"
+            style="height: 35px; width: 80px; color: white; background-color: rgb(39, 94, 236); border: none; border-radius: 5px;">Add</button>
+        <ul id="add">
+        </ul>
+    </div>
+</body>
+<script>
+    let tasklist = []
+
+    function taskadd() {
+        let addition = document.getElementById("enter").value
+        if (!addition) {
+            alert("put something in idiot")
+        }
+        tasklist.push(addition)
+        console.log(tasklist)
+        showlist()
+    }
+
+    function deleteitems(index) {
+        console.log(tasklist)
+        tasklist.splice(index, 1)
+        console.log(tasklist)
+        showlist()
+    }
+
+    function showlist() {
+        const list = document.getElementById("add")
+        list.innerHTML = ""
+        for (let i = 0; i < tasklist.length; i++) {
+            let task = tasklist[i]
+            console.log(task, "this is task")
+            const li = document.createElement("li")
+            li.innerHTML = `
+            <li style=" display: flex; justify-content: space-between;">
+            <span>${task}</span>
+            <button style="height: 30px; width: 80px; color: white; border: none; background-color: red;
+                 border-radius: 5px;" onclick="deleteitems(${i})">Delete</button>
+        </li>
+            `
+            list.appendChild(li)
+        }
+
+    }
+</script>
+
+</html>

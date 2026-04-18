@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart App</title>
+
+    <style>
+        .container {
+            display: flex;
+            gap: 50px;
+            padding: 20px;
+        }
+
+        #card {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid black;
+            border-radius: 8px;
+            width: 300px;
+            height: 250px;
+        }
+
+        .card img {
+            width: 200px;
+            height: 110px;
+            object-fit: contain;
+        }
+
+        .card button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #0096FF;
+            color: white;
+            cursor: pointer;
+        }
+
+        .cart {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid black;
+            border-radius: 8px;
+            width: 400px;
+            height: 700px;
+        }
+
+        .ulstyle {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="card"></div>
+
+        <div class="cart">
+            <h1>My cart 🛒</h1>
+            <ul id="listelement"></ul>
+        </div>
+    </div>
+
+    <script>
+        const cart = [];
+
+        const items = [
+            { id: 1, name: "milk", price: "4.99$", Image: "https://fluxconsole.com/files/image/258381?progressive=1" },
+            { id: 2, name: "tomato", price: "3.99$", Image: "https://www.lovefoodhatewaste.com/sites/default/files/styles/twitter_card_image/public/2022-08/Tomatoes-sh769524253.jpg.webp?itok=QYFYzSFr" },
+            { id: 3, name: "Ketchup", price: "10.00$", Image: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Heinz_Tomato_Ketchup%2C_Canada_%28front%29%2C_2026-02-19.jpg" },
+            { id: 4, name: "chocolate", price: "2.99$", Image: "https://upload.wikimedia.org/wikipedia/commons/1/11/Three_Bars_%281%29.jpg" }
+        ];
+
+        function displayui() {
+            const display = document.getElementById("card");
+
+            display.innerHTML = items.map((data, index) => (`
+        <div class="card">
+            <img src="${data.Image}">
+            <h2>${data.name}</h2>
+            <p>${data.price}</p>
+            <button onclick="addbutton(${index})">Add to cart</button>
+        </div>
+    `)).join('');
+
+            cartlist();
+        }
+
+        function addbutton(index) {
+            cart.push(items[index]);
+            cartlist();
+        }
+
+        function cartlist() {
+            const list = document.getElementById("listelement");
+
+            list.innerHTML = cart.map((data, index) => (`
+        <li class="ulstyle">
+            <h3>${data.name}</h3>
+            <h4>${data.price}</h4>
+            <button onclick="deletebutton(${index})"
+            style="width:100px;height:40px;border:none;border-radius:8px;background:red;color:white;">
+            Delete
+            </button>
+        </li>
+        <hr>
+    `)).join('');
+        }
+
+        function deletebutton(index) {
+            cart.splice(index, 1);
+            cartlist();
+        }
+
+        displayui();
+    </script>
+
+</body>
+
+</html>

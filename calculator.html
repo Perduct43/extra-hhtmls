@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    button {
+        height: 100px;
+        width: 75px;
+        background-color: white;
+    }
+    input {
+        height: 90px;
+        width: 295px;
+    }
+</style>
+<body>
+    <div>
+        <input id="display" type="text">
+        <div style="display: flex;">
+            <button onclick="addvaluetoinput('7')">7</button>
+            <button onclick="addvaluetoinput('8')">8</button>
+            <button onclick="addvaluetoinput('9')">9</button>
+            <button onclick="addvaluetoinput('/')">/</button>
+        </div>
+        <div style="display: flex;">
+            <button onclick="addvaluetoinput('4')">4</button>
+            <button onclick="addvaluetoinput('5')">5</button>
+            <button onclick="addvaluetoinput('6')">6</button>
+            <button onclick="addvaluetoinput('*')">X</button>
+        </div>
+        <div style="display: flex;">
+            <button onclick="addvaluetoinput('1')">1</button>
+            <button onclick="addvaluetoinput('2')">2</button>
+            <button onclick="addvaluetoinput('3')">3</button>
+            <button onclick="addvaluetoinput('-')">-</button>
+        </div>
+        <div style="display: flex;">
+            <button onclick="addvaluetoinput('0')">0</button>
+            <button onclick="cleardisplay()">remove</button>
+            <button onclick="addvaluetoinput('+')">+</button>
+            <button onclick="calculator()"  style="background-color: orange;">=</button>
+        </div>
+    </div>
+</body>
+<script>
+    function addvaluetoinput(inputvalue) {
+        document.getElementById("display").value += inputvalue
+        
+    }
+
+    function cleardisplay() {
+        document.getElementById("display").value = ''
+    }
+
+    function calculator() {
+        document.getElementById("display").value = eval(document.getElementById("display").value)
+    }
+</script>
+</html>

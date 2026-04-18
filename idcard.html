@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    img {
+        height: 200px;
+        width: 200px;
+        border-radius: 50%;
+    }
+
+    .card {
+        border: 2px solid black;
+        width: 210px;
+        border-radius: 10px;
+    }
+
+    #container{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+</style>
+
+<body>
+    <div id="container">
+    </div>
+</body>
+<script>
+    let idcarddetail = [
+        { name: "nayan pun", date: "08/08/2014", age: 11, weight: 50, height: 100 },
+        { name: "bibash thapa mager", date: "00/00/0000", age: 25, weight: 100, height: 300 },
+        { name: "Nisha Jugjali Pun", date: "23/6/1992", age: 34, weight: 353, height: 432 },
+        { name: "Narayan Pun", date: "00/00/0000", age: 35, weight: 543, height: 321 },
+        { name: "Naman Pun", date: "17/7/2022", age: 3, weight: 43, height: 32 }
+    ]
+
+
+    let container = document.getElementById("container")
+    for (let i = 0; i < idcarddetail.length; i++) {
+        container.innerHTML +=
+            ` <div class="card">
+                <img src="luffygear5.jpg" alt="">
+                <div><strong>Name:</strong>${idcarddetail[i].name}</div>
+                <div><strong>Age:</strong>${idcarddetail[i].date}</div>
+                <div><strong>Date:</strong>${idcarddetail[i].age}</div>
+                <div><strong>Height:</strong>${idcarddetail[i].weight}</div>
+                <div><strong>Weight:</strong>${idcarddetail[i].height}</div>
+              </div>`
+    }
+</script>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swimming Card</title>
+</head>
+
+<style>
+    body {
+        background-color: #e6f7ff;
+    }
+
+    .card {
+        border: 2px solid #0077b6;
+        width: 500px;
+        border-radius: 10px;
+        padding: 15px;
+        background-color: white;
+        color: #003049;
+    }
+
+    .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    h2 {
+        color: #0077b6;
+    }
+
+    h1 {
+        text-align: center;
+        color: #003049;
+    }
+</style>
+
+<body>
+
+<div id="container"></div>
+
+<script>
+    let swimmingCardDetail = [
+        { name: "Nayan Pun", date: "08/08/2014", age: 11, weight: 50, height: 100, DOB: "123-456-789" },
+        { name: "Bibash Thapa Magar", date: "00/00/0000", age: 25, weight: 100, height: 300, DOB: "123-456-789" },
+        { name: "Nisha Jugjali Pun", date: "23/6/1992", age: 34, weight: 353, height: 432, DOB: "123-456-789" },
+        { name: "Narayan Pun", date: "00/00/0000", age: 35, weight: 543, height: 321, DOB: "123-456-789" },
+        { name: "Naman Pun", date: "17/7/2022", age: 3, weight: 43, height: 32, DOB: "123-456-789" }
+    ];
+
+    let container = document.getElementById("container");
+
+    for (let i = 0; i < swimmingCardDetail.length; i++) {
+        container.innerHTML += `
+            <div class="card">
+                <div class="top">
+                    <h2>Swimming Club</h2>
+                    <strong>ID</strong>
+                </div>
+
+                <h1>SWIMMING ID CARD</h1>
+
+                <div><strong>Name:</strong> ${swimmingCardDetail[i].name}</div>
+                <div><strong>Age:</strong> ${swimmingCardDetail[i].age}</div>
+                <div><strong>Date:</strong> ${swimmingCardDetail[i].date}</div>
+                <div><strong>Height:</strong> ${swimmingCardDetail[i].height}</div>
+                <div><strong>Weight:</strong> ${swimmingCardDetail[i].weight}</div>
+                <div><strong>D.O.B:</strong> ${swimmingCardDetail[i].DOB}</div>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>

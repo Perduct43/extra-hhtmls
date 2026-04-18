@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+        
+</style>
+
+<body>
+    <div
+        style="padding: 20px; height: 100px; width: 800px;border: 2px solid black; border-radius: 5px; display: flex; justify-content: center; align-items: center;">
+        <h1>Hero acedemy</h1>
+        <label for="hero">Hero:</label>
+        <input id="heroIt" type="text" name="hero">
+        <label for="power">Power:</label>
+        <input id="powerIt" type="range" name="power">
+        <label for="rank">Rank:</label>
+        <select id="rankIt" name="rank">
+            <option value="S tier (Master)">Master</option>
+            <option value="A tier (Legendary)">Legendary</option>
+            <option value="B tier (Pro)">Pro</option>
+            <option value="C tier (Beginner)">Beginner</option>
+            <option value="F tier (Rookie)">Rookie</option>
+        </select>
+
+        <button onclick="result()">Submit</button>
+    </div>
+    <div id="res"></div>
+</body>
+<script>
+    const heroteam = []
+    function result() {
+        const hero = document.getElementById("heroIt").value;
+        const power = document.getElementById("powerIt").value;
+        const rank = document.getElementById("rankIt").value;
+
+        const hpr = {hero:hero, power:power, rank:rank,
+            id:Date.now()
+        }
+
+        heroteam.push(hpr)
+
+        console.log(hpr)
+        console.log(hero, power, rank)
+        
+        display()
+    }
+
+
+    function display() {
+
+        const display = document.getElementById("res")
+        display.innerHTML =heroteam.map((hero,index)=>(`
+        <div style="padding: 20px; height: 70px; width: 500px;border: 2px solid black; border-radius: 5px; display: flex; justify-content: center; align-items: center;">
+            <h2>Heroname:<span>${hero.hero}</span></h2>
+            <h2>Power:<span>${hero.power}</span></h2>
+            <h2>Rank:<span>${hero.rank}</span></h2>
+            <button onclick="deletebutton(${index})">Delete</button>
+        </div>
+        `))
+    }
+
+    function deletebutton(index) {
+        console.log(index)
+        heroteam.splice(index, 1)
+        display()
+    }
+</script>
+
+</html>

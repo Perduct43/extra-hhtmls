@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="count()">Click me</button>
+    <p id="res"></p>
+
+    <input id="number"type="text">
+    <p id="res2"></p>
+    <button onclick="add5()">Add 5</button>
+    <button onclick="sub3()">Sub 3</button>
+</body>
+<script>
+    let n = 0
+    function count() {
+        n=2+n
+        return document.getElementById("res").innerText=n
+    }
+
+    function add5() {
+        let add5=Number(document.getElementById("number").value)
+        return document.getElementById("res2").innerText=add5+5
+    }
+
+    function sub3() {
+        let sub3=Number(document.getElementById("number").value)
+        return document.getElementById("res2").innerHTML=sub3-3
+    }
+</script>
+</html>

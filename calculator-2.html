@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    button {
+        height: 100px;
+        width: 75px;
+        background-color: lightgrey;
+        border-radius: 10px;
+        margin: 10px;
+    }
+    input {
+        height: 90px;
+        width: 295px;
+    }
+</style>
+<body>
+    <div style="border: 2px solid black; padding: 15px; border-radius: 10px;">
+        <input style="width: 370px;" id="display" type="text">
+        <div style="display: flex;">
+            <button onclick="addvaluetoinput('7')">7</button>
+            <button onclick="addvaluetoinput('8')">8</button>
+            <button onclick="addvaluetoinput('9')">9</button>
+            <button style="background-color: orange; color: white;" onclick="addvaluetoinput('/')">/</button>
+        </div>
+        <div style="display: flex;">
+            <button onclick="addvaluetoinput('4')">4</button>
+            <button onclick="addvaluetoinput('5')">5</button>
+            <button onclick="addvaluetoinput('6')">6</button>
+            <button onclick="addvaluetoinput('*')">X</button>
+        </div>
+        <div style="display: flex;">
+            <button onclick="addvaluetoinput('1')">1</button>
+            <button onclick="addvaluetoinput('2')">2</button>
+            <button onclick="addvaluetoinput('3')">3</button>
+            <button onclick="addvaluetoinput('-')">-</button>
+        </div>
+        <div>
+            <button onclick="addvaluetoinput('0')">0</button>
+            <button style="width: 260px; background-color: rgba(58, 103, 155, 0.881); color: white;" onclick="cleardisplay()">remove</button>
+            <div style="display: flex;">
+            <button style="width: 160px;" onclick="addvaluetoinput('+')">+</button>
+            <button style="width: 180px; background-color: greenyellow; color: white;" onclick="calculator()"  style="background-color: orange;">=</button>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    function addvaluetoinput(inputvalue) {
+        document.getElementById("display").value += inputvalue
+        
+    }
+
+    function cleardisplay() {
+        document.getElementById("display").value = ''
+    }
+
+    function calculator() {
+        document.getElementById("display").value = eval(document.getElementById("display").value)
+    }
+</script>
+</html>

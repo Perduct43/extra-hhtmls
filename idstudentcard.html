@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .card {
+        border: 1px solid black;
+        width: 500px;
+        border-radius: 10px;
+        gap: 50px;
+        color: lightblue;
+        background-color: white;
+    }
+</style>
+
+<body>
+    <div id="container">
+    </div>
+</body>
+<script>
+    let idcarddetail = [
+        { name: "nayan pun", date: "08/08/2014", age: 11, weight: 50, height: 100, DOB:"123-456-789" },
+        { name: "bibash thapa mager", date: "00/00/0000", age: 25, weight: 100, height: 300,DOB:"123-456-789" },
+        { name: "Nisha Jugjali Pun", date: "23/6/1992", age: 34, weight: 353, height: 432, DOB:"123-456-789" },
+        { name: "Narayan Pun", date: "00/00/0000", age: 35, weight: 543, height: 321, DOB:"123-456-789" },
+        { name: "Naman Pun", date: "17/7/2022", age: 3, weight: 43, height: 32, DOB:"123-456-789" }
+    ]
+
+
+    let container = document.getElementById("container")
+    for (let i = 0; i < idcarddetail.length; i++) {
+        container.innerHTML +=
+            ` <div class="card">
+            <div style="display: flex;">
+                <img src="data:image/webp;base64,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"
+                    alt="">
+                <h2>Paridaens</h2>
+            </div>
+            <h1>STUDENT ID CARD</h1> 
+        <div><strong>Name:</strong>${idcarddetail[i].name}</div>
+                <div><strong>Age:</strong>${idcarddetail[i].date}</div>
+                <div><strong>Date:</strong>${idcarddetail[i].age}</div>
+                <div><strong>Height:</strong>${idcarddetail[i].weight}</div>
+                <div><strong>Weight:</strong>${idcarddetail[i].height}</div>
+                <div><stronb>D.O.B:</strong>${idcarddetail[i].DOB}</div>
+            </div>
+                `
+
+    }
+</script>
+</script>
+
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin-left: 80px;
+            margin-right: 80px;
+        }
+        .nav-container{
+            display: flex;
+            justify-content: space-between;
+        }
+
+        ul{
+            list-style-type: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .hero-container{
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-img img{
+            width: 450px;
+            height: 450px;
+        }
+
+
+        .btn{
+            color: white;
+            background-color: rgb(41, 120, 154);
+            border-radius: 10px;
+            width: 100px;
+            height: 25px;
+            box-shadow: 10px 10px 20px #888;
+        }
+        
+        .btn:hover{
+            color: white;
+            background-color: rgb(0, 71, 116);
+            border-radius: 10px;
+            width: 100px;
+            height: 25px;
+            box-shadow: 15px 15px 30px black;
+        }
+
+        .Last-container{ 
+            display: flex;
+            gap: 10px;
+            margin: 30px;
+        }
+
+        .last-text{
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 10px 10px 20px #888;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-container">
+        <h1>Logo</h1>
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Service</li>
+            <li>Blog</li>
+            <li>Contact</li>
+        </ul>
+    </nav>
+    <section class="hero-container">
+        <div class="hero-text">
+            <h2>Welcome to my Website</h2>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quis aspernatur praesentium quaerat nisi in tempore itaque nesciunt vitae culpa odio, distinctio, repellendus, sed porro error velit eum alias ipsum quos.</p>
+            <button class="btn" onclick="alert('Thank you for clicking me')">Click me!</button>
+        </div>
+        <div class="hero-img">
+            <img src="https://media.istockphoto.com/id/1341000701/vector/male-student-having-a-brilliant-idea-vector-cartoon.jpg?s=612x612&w=0&k=20&c=1bLQXQifMu2lfPDGWY3tC36gjFHsm93vRyeqslHc0GQ=" alt="">
+        </div>
+    </section>
+    <div>
+        <h2>Our Work</h2>
+        <div class="Last-container">
+            <div class="last-text">
+                <h2>Web development</h2>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus aspernatur corrupti, alias at ipsam maiores ratione, architecto earum animi tempora consequatur pariatur rerum commodi aperiam! Animi soluta modi possimus perferendis!</p>
+            </div>
+            <div class="last-text">
+                <h2>Game development</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Inventore in sunt laboriosam deserunt facere saepe nisi expedita eum sapiente nam, iste molestias molestiae aperiam laborum eius accusantium. Iure, vel provident?</p>
+            </div>
+            <div class="last-text">
+                <h2>Mobile APP development</h2>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Beatae cupiditate illo alias perspiciatis totam quas quisquam, at aliquid sunt enim, similique explicabo non ratione distinctio earum iusto, fugiat officia ipsa.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

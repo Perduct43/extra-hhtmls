@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="res">0</p>
+
+    <button onclick="add1()">add1</button>
+    <button onclick="add2()">add2</button>
+    <button onclick="add3()">add3</button>
+    <button onclick="add4()">add4</button>
+    <button onclick="sub1()">sub1</button>
+    <button onclick="sub2()">sub2</button>
+    <button onclick="sub3()">sub3</button>
+    <button onclick="sub4()">sub4</button>
+    <button onclick="multi1()">multi1</button>
+    <button onclick="multi2()">multi2</button>
+    <button onclick="multi3()">multi3</button>
+    <button onclick="multi4()">multi4</button>
+    <button onclick="div1()">div1</button>
+    <button onclick="div2()">div2</button>
+    <button onclick="div3()">div3</button>
+    <button onclick="div4()">div4</button>
+    <script>
+        function add1() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num + 1
+        }
+        function add2() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num + 2
+        }
+        function add3() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num + 3
+        }
+        function add4() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num + 4
+        }
+
+        function sub1() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num - 1
+        }
+        function sub2() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num - 2
+        }
+        function sub3() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num - 3
+        }
+        function sub4() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num - 4
+        }
+
+        function multi1() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num * 1
+        }
+        function multi2() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num * 2
+        }
+        function multi3() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num * 3
+        }
+        function multi4() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num * 4
+        }
+
+        function div1() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num / 1
+        }
+        function div2() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num / 2
+        }
+        function div3() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num / 3
+        }
+        function div4() {
+            let num = Number(document.getElementById('res').innerText)
+            document.getElementById('res').innerText = num / 4
+        }
+    </script>
+</body>
+</html>

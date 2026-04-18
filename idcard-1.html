@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div style="display: flex; justify-content: start; flex-direction: column; width: 200px; gap: 10px;">
+        <input id="name" type="text" placeholder="name">
+        <input id="age" type="number" placeholder="age">
+        <input id="adress" type="text" placeholder="adress">
+        <input id="dateofbirth" type="date" placeholder="dateofbirth">
+        <button onclick="enter()">Submit</button>
+    </div>
+    <div id="displaycard" style="display: flex; justify-content: center;">
+    </div>
+</body>
+<script>
+    function enter() {
+        let name = document.getElementById("name").value
+        let age = document.getElementById("age").value
+        let adress = document.getElementById("adress").value
+        let dateofbirth = document.getElementById("dateofbirth").value
+        if (!name) {
+            alert("name is undefinied")
+            return
+        }
+        if (!age) {
+            alert("age is undefinied")
+            return
+        }
+        if (!adress) {
+            alert("adress is undefinied")
+            return
+        }
+        if (!dateofbirth) {
+            alert("dateofbirth is undefinied")
+            return
+        }
+        let cardcontainer = document.getElementById("displaycard")
+        let card = document.createElement("div")
+        card.innerHTML = `
+        <div style="border: 2px solid black; height: 300px; width: 700px; border-radius: 10px; padding: 20px;">
+            <h3>Name:<span id="nameis">${name}</span></h3>
+            <h3>Age:<span id="ageis">${age}</span></h3>
+            <h3>Adress:<span id="adressis">${adress}</span></h3>
+            <h3>Dateofbirth:<span id="dateofbirthis">${dateofbirth}</span></h3>
+        </div>
+        `
+        cardcontainer.appendChild(card)
+
+        document.getElementById("name").value = ""
+        document.getElementById("age").value = ""
+        document.getElementById("adress").value = ""
+        document.getElementById("dateofbirth").value = ""
+
+
+    }
+</script>
+
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Geometry Obby — Copy</title>
+<style>
+  :root{--bg:#0b1220;--panel:#0f1724;--accent:#6ee7b7;--muted:#94a3b8}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;background:linear-gradient(180deg,#051025,#07162a);color:#e6eef8}
+  #ui{position:fixed;left:12px;top:12px;z-index:50}
+  .panel{background:rgba(255,255,255,0.03);padding:10px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+  #canvas{display:block;margin:40px auto;border-radius:8px;background:#071228}
+  .muted{color:var(--muted);font-size:13px}
+  footer{position:fixed;right:12px;bottom:12px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <div id="ui" class="panel">
+    <div style="font-weight:700">Geometry Obby — Copy</div>
+    <div class="muted">Controls: ← → or A D to move, ↑ or W or Space to jump</div>
+    <div id="stats" class="muted">Level: 1 &nbsp;•&nbsp; Time: 0s &nbsp;•&nbsp; Gems: 0/0</div>
+  </div>
+  <canvas id="canvas" width="1000" height="600"></canvas>
+  <footer class="muted">Open this file in VSCode. Use Live Server or open in browser. Edit levels in the <code>LEVELS</code> section of the script.</footer>
+
+<script>
+/*
+  Geometry Obby — Copy (single-file)
+  - Simple 2D platformer/obby built with Canvas + JS
+  - Levels are defined in the LEVELS array (tile-like objects and geometry obstacles)
+  - Theme: obstacles & collectibles shaped like geometric forms
+  - To customize: edit LEVELS or player settings below
+*/
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const statsEl = document.getElementById('stats');
+
+// --- Game config ---
+const CONFIG = {
+  gravity: 0.9,
+  friction: 0.85,
+  player: {w:28,h:44,speed:3,jump:14,color:'#ffd166'},
+  tileSize: 40,
+  finishWidth: 40
+};
+
+// --- Levels ---
+// Each level: playerStart {x,y}, platforms: array of {x,y,w,h}, hazards: geometric obstacles, gems: {x,y,shape}
+// shapes for hazards/gems: 'circle','triangle','square','hex' etc. Hazard tolerance: if player collides -> restart level
+const LEVELS = [
+  // Level 1: gentle tutorial
+  {
+    name: 'Intro — Points & Platforms (copy)',
+    start:{x:60,y:480},
+    platforms:[
+      {x:0,y:540,w:1000,h:60},
+      {x:220,y:430,w:120,h:20},
+      {x:420,y:350,w:100,h:20},
+      {x:580,y:270,w:120,h:20}
+    ],
+    hazards:[
+      {type:'circle',x:320,y:520,r:14},
+    ],
+    gems:[
+      {x:460,y:320,shape:'triangle'},
+      {x:640,y:240,shape:'circle'}
+    ],
+    finish:{x:760,y:230}
+  },
+  // Level 2: geometry gauntlet
+  {
+    name: 'Angles & Jumps (copy)',
+    start:{x:40,y:480},
+    platforms:[
+      {x:0,y:540,w:1000,h:60},
+      {x:140,y:460,w:90,h:20},
+      {x:260,y:380,w:90,h:20},
+      {x:380,y:300,w:90,h:20},
+      {x:520,y:360,w:100,h:20},
+      {x:680,y:300,w:120,h:20},
+    ],
+    hazards:[
+      {type:'triangle',x:200,y:520,size:30,rot:0},
+      {type:'square',x:340,y:520,size:26},
+      {type:'hex',x:500,y:520,size:22}
+    ],
+    gems:[
+      {x:200,y:430,shape:'square'},
+      {x:380,y:280,shape:'hex'},
+      {x:720,y:260,shape:'triangle'}
+    ],
+    finish:{x:820,y:260}
+  }
+];
+
+let levelIndex = 0;
+let level = LEVELS[levelIndex];
+
+// --- Player state ---
+const player = {
+  x:0,y:0,w:CONFIG.player.w,h:CONFIG.player.h,vx:0,vy:0,onGround:false,color:CONFIG.player.color
+};
+let keys = {};
+let gemsCollected = 0;
+let levelStartTime = Date.now();
+let elapsedTime = 0;
+
+// --- Utilities ---
+function rectsOverlap(a,b){
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+function resetLevel(){
+  const s = level.start;
+  player.x = s.x; player.y = s.y; player.vx = 0; player.vy = 0; player.onGround = false;
+  gemsCollected = 0;
+  levelStartTime = Date.now();
+  // copy gems state
+  level._gems = level.gems.map(g=>Object.assign({},g,{collected:false}));
+}
+
+function nextLevel(){
+  levelIndex++;
+  if(levelIndex >= LEVELS.length){ alert('Congrats! You finished all levels. Reload page to play again.'); levelIndex = LEVELS.length-1; return; }
+  level = LEVELS[levelIndex];
+  resetLevel();
+}
+
+// collision with platforms, simple AABB
+function handlePlatformCollisions(){
+  player.onGround = false;
+  for(const p of level.platforms){
+    const plat = {x:p.x,y:p.y,w:p.w,h:p.h};
+    if(rectsOverlap(player,plat)){
+      // compute overlap depths
+      const overlapY1 = (player.y + player.h) - plat.y; // how far into top
+      const overlapY2 = (plat.y + plat.h) - player.y; // how far into bottom
+      const overlapX1 = (player.x + player.w) - plat.x;
+      const overlapX2 = (plat.x + plat.w) - player.x;
+      // resolve smallest
+      if(overlapY1 < overlapY2 && overlapY1 < overlapX1 && overlapY1 < overlapX2){
+        // landed on top
+        player.y = plat.y - player.h;
+        player.vy = 0; player.onGround = true;
+      } else if(overlapY2 < overlapY1 && overlapY2 < overlapX1 && overlapY2 < overlapX2){
+        // hit from below
+        player.y = plat.y + plat.h; player.vy = 0;
+      } else if(overlapX1 < overlapX2){
+        // hit left side of platform
+        player.x = plat.x - player.w; player.vx = 0;
+      } else {
+        player.x = plat.x + plat.w; player.vx = 0;
+      }
+    }
+  }
+}
+
+// hazards detection — approximate by bounding box for simplicity, with shape-specific check
+function checkHazards(){
+  for(const h of level.hazards){
+    if(h.type === 'circle'){
+      const cx = h.x, cy = h.y, r = h.r;
+      // circle-rect collision
+      const nearestX = Math.max(player.x, Math.min(cx, player.x+player.w));
+      const nearestY = Math.max(player.y, Math.min(cy, player.y+player.h));
+      const dx = cx - nearestX, dy = cy - nearestY;
+      if(dx*dx + dy*dy <= r*r) return true;
+    } else if(h.type === 'triangle'){
+      // approximate as triangle bounding box then more precise check
+      const size = h.size||30;
+      const tx = h.x, ty = h.y; // base center
+      const bbox = {x:tx-size,y:ty-size,w:size*2,h:size};
+      if(rectsOverlap(player,bbox)) return true;
+    } else {
+      // square/hex approximated by bbox
+      const s = h.size||26;
+      const bbox = {x:h.x-s/2,y:h.y-s/2,w:s,h:s};
+      if(rectsOverlap(player,bbox)) return true;
+    }
+  }
+  return false;
+}
+
+// gems
+function checkGems(){
+  for(const g of level._gems){
+    if(g.collected) continue;
+    const gx = g.x, gy = g.y, size = 18;
+    const rect = {x:gx-size/2,y:gy-size/2,w:size,h:size};
+    if(rectsOverlap(player,rect)){
+      g.collected = true; gemsCollected++;
+      log('Collected ' + (g.shape || 'gem'));
+    }
+  }
+}
+
+function checkFinish(){
+  const f = level.finish;
+  const rect = {x:f.x,y:f.y,w:CONFIG.finishWidth,h:CONFIG.tileSize};
+  if(rectsOverlap(player,rect)){
+    // require collecting all gems to finish
+    if(level._gems.every(g=>g.collected)){
+      alert('Level complete: ' + level.name);
+      nextLevel();
+    } else {
+      log('Collect all gems before finishing!');
+    }
+  }
+}
+
+// --- Rendering helpers ---
+function drawRoundedRect(x,y,w,h,r=6,fill=true,stroke=false){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+  if(fill) ctx.fill();
+  if(stroke) ctx.stroke();
+}
+
+function drawPlatform(p){ ctx.fillStyle = '#15233a'; drawRoundedRect(p.x,p.y,p.w,p.h,6,true); ctx.fillStyle='#0ea5a4'; ctx.fillRect(p.x+6,p.y+4,Math.max(0,p.w-12),4); }
+
+function drawHazard(h){ ctx.save(); ctx.translate(0,0);
+  ctx.fillStyle = '#ff6b6b'; ctx.strokeStyle='rgba(0,0,0,0.3)';
+  if(h.type==='circle'){ ctx.beginPath(); ctx.arc(h.x,h.y,h.r,0,Math.PI*2); ctx.fill(); }
+  else if(h.type==='triangle'){ const s=h.size||30; ctx.beginPath(); ctx.moveTo(h.x,h.y-s); ctx.lineTo(h.x-s,h.y+s); ctx.lineTo(h.x+s,h.y+s); ctx.closePath(); ctx.fill(); }
+  else if(h.type==='hex'){ const s=h.size||22; const ang = Math.PI/3; ctx.beginPath(); for(let i=0;i<6;i++){ const ax=h.x+Math.cos(i*ang)*s; const ay=h.y+Math.sin(i*ang)*s; if(i===0) ctx.moveTo(ax,ay); else ctx.lineTo(ax,ay);} ctx.closePath(); ctx.fill(); }
+  else { // square
+    const s=h.size||26; ctx.fillRect(h.x-s/2,h.y-s/2,s,s);
+  }
+  ctx.restore();
+}
+
+function drawGem(g){ ctx.save(); ctx.translate(0,0); ctx.fillStyle='#ffd166'; ctx.strokeStyle='rgba(0,0,0,0.15)';
+  const x=g.x, y=g.y;
+  if(g.shape==='circle'){ ctx.beginPath(); ctx.arc(x,y,10,0,Math.PI*2); ctx.fill(); }
+  else if(g.shape==='triangle'){ ctx.beginPath(); ctx.moveTo(x,y-12); ctx.lineTo(x-10,y+8); ctx.lineTo(x+10,y+8); ctx.closePath(); ctx.fill(); }
+  else if(g.shape==='hex'){ const s=9; const ang=Math.PI/3; ctx.beginPath(); for(let i=0;i<6;i++){ const ax=x+Math.cos(i*ang)*s; const ay=y+Math.sin(i*ang)*s; if(i===0) ctx.moveTo(ax,ay); else ctx.lineTo(ax,ay);} ctx.closePath(); ctx.fill(); }
+  else { // square
+    ctx.fillRect(x-8,y-8,16,16);
+  }
+  ctx.restore(); }
+
+function drawPlayer(){ ctx.fillStyle = player.color; drawRoundedRect(player.x,player.y,player.w,player.h,6); ctx.fillStyle='rgba(0,0,0,0.08)'; ctx.fillRect(player.x+6,player.y+player.h-8,player.w-12,6); }
+
+function drawFinish(){ const f=level.finish; ctx.fillStyle='#8b5cf6'; drawRoundedRect(f.x,f.y,CONFIG.finishWidth,CONFIG.tileSize,6); ctx.fillStyle='white'; ctx.font='12px monospace'; ctx.fillText('FIN',f.x+8,f.y+24); }
+
+function log(m){ console.log('[obby]',m); }
+
+// --- Input ---
+window.addEventListener('keydown', e=>{ keys[e.key.toLowerCase()]=true; if(['arrowleft','arrowright','arrowup',' '].includes(e.key.toLowerCase())) e.preventDefault(); });
+window.addEventListener('keyup', e=>{ keys[e.key.toLowerCase()]=false; });
+
+// --- Game loop ---
+function update(dt){
+  // horizontal input
+  const left = keys['arrowleft'] || keys['a'];
+  const right = keys['arrowright'] || keys['d'];
+  if(left) player.vx = Math.max(player.vx - 0.8, -CONFIG.player.speed - (player.vx<0?0.2:0));
+  if(right) player.vx = Math.min(player.vx + 0.8, CONFIG.player.speed + (player.vx>0?0.2:0));
+  if(!left && !right) player.vx *= 0.8;
+
+  // jump
+  const up = keys['arrowup'] || keys['w'] || keys[' '];
+  if(up && player.onGround){ player.vy = -CONFIG.player.jump; player.onGround = false; }
+
+  // apply gravity
+  player.vy += CONFIG.gravity * (dt/16);
+  player.x += player.vx * (dt/16);
+  player.y += player.vy * (dt/16);
+
+  // world bounds
+  if(player.y > canvas.height + 100) { log('Fell out. Reset level.'); resetLevel(); }
+  if(player.x < -50) player.x = -50; if(player.x > canvas.width - player.w + 50) player.x = canvas.width - player.w + 50;
+
+  // collisions
+  handlePlatformCollisions();
+
+  // hazards
+  if(checkHazards()){ log('Hit hazard! Resetting level'); resetLevel(); }
+
+  // gems
+  checkGems();
+
+  // finish
+  checkFinish();
+
+  // update UI
+  elapsedTime = Math.floor((Date.now()-levelStartTime)/1000);
+  statsEl.innerText = `Level: ${levelIndex+1} • Time: ${elapsedTime}s • Gems: ${gemsCollected}/${level.gems.length}`;
+}
+
+function render(){
+  // clear
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // background grid
+  ctx.fillStyle = '#071228'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle='rgba(255,255,255,0.02)'; ctx.lineWidth=1;
+  for(let x=0;x<canvas.width;x+=CONFIG.tileSize){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
+  for(let y=0;y<canvas.height;y+=CONFIG.tileSize){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+
+  // platforms
+  for(const p of level.platforms) drawPlatform(p);
+  // hazards
+  for(const h of level.hazards) drawHazard(h);
+  // gems
+  for(const g of level._gems) if(!g.collected) drawGem(g);
+  // finish
+  drawFinish();
+  // player
+  drawPlayer();
+
+  // debug overlay
+  ctx.fillStyle='rgba(255,255,255,0.06)'; ctx.fillRect(8,8,220,36);
+}
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(40, now - last);
+  update(dt);
+  render();
+  last = now;
+  requestAnimationFrame(loop);
+}
+
+// --- Init ---
+function init(){
+  level = LEVELS[levelIndex];
+  canvas.width = 1000; canvas.height = 600;
+  resetLevel();
+  requestAnimationFrame(loop);
+}
+
+init();
+
+// expose for debugging
+window.OBBY = {LEVELS,CONFIG,player,resetLevel,nextLevel};
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        #showlist {
+            list-style: none;
+            padding: 0;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        #showlist>li {
+            background: #fff;
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #showlist li li {
+            list-style: none;
+        }
+
+        #showlist p {
+            margin: 4px 0;
+            color: #333;
+        }
+    </style>
+
+</head>
+
+<body>
+    <ul id="showlist"></ul>
+</body>
+<script>
+    const persondetails = [
+        { name: "nayan", age: 11, adress: "hulsberg 39", gender: "male", work: "study" },
+        { name: "bibash", age: 25, adress: "nepal", gender: "male", work: "coding" },
+        { name: "nakendra", age: 40, adress: "kathmandu", gender: "male", work: "coding" }]
+
+    for (let i = 0; i < persondetails.length; i++) {
+        let li = document.createElement("li")
+        li.innerHTML = `<li><p>${persondetails[i].name}</p><p>${persondetails[i].age}</p><p>${persondetails[i].adress}</p><p>${persondetails[i].gender}</p><p>${persondetails[i].work}</p></li>`
+        document.getElementById("showlist").appendChild(li)
+    }
+
+</script>
+
+</html>

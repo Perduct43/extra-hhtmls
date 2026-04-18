@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+</body>
+    <p id="result">0</p>
+
+    <button onclick="add5()">add 5</button>
+    <button onclick="add10()">add 10</button>
+    <button onclick="add15()">add 15</button>
+    <button onclick="add20()">add 20</button>
+    <button onclick="add25()">add 25</button>
+    <button onclick="sub5()">sub 5</button>
+    <button onclick="sub10()">sub 10</button>
+    <button onclick="sub15()">sub 15</button>
+    <button onclick="sub20()">sub 20</button>
+    <button onclick="sub25()">sub 25</button>
+
+    <script>
+        function add5() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num + 5
+        }
+        function add10() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num + 10
+        }
+        function add15() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num + 15
+        }
+        function add20() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num + 20
+        }
+        function add25() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num + 25
+        }
+        function sub5() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num - 5
+        }
+        function sub10() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num - 10
+        }
+        function sub15() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num - 15
+        }
+        function sub20() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num - 20
+        }
+        function sub25() {
+            let num = Number(document.getElementById('result').innerText)
+            document.getElementById('result').innerText = num - 25
+        }
+    </script>
+</body>
+</html>

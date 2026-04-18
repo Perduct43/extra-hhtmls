@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+    <h1>Daily activity</h1>
+    <input type="" name="" id="input" placeholder="title..">
+    <button id="submit" onclick="add()">Add+</button>
+
+    <ul id="add"></ul>
+
+    <p id="err"></p>
+    </div>
+</body>
+<script>
+    let todolist = []
+    function add() {
+       let todo = document.getElementById("input").value
+       if(!todo) {
+        document.getElementById("err").innerText = "Please enter something"
+        return 
+       }
+
+
+       console.log(todo) 
+       todolist.push(todo)
+       console.log(todolist)
+
+
+       document.getElementById("input").value = ""
+       document.getElementById("add").innerHTML = ""
+
+
+       for(let i = 0; i < todolist.length; i++) {
+        let li = document.createElement("li")
+        li.innerText = todolist[i];
+        document.getElementById("add").appendChild(li)
+       }
+    }
+</script>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card {
+            border: 2px solid none;
+            width: 300px;
+            background-color: #faf4f4;
+            box-shadow: 10px 10px 20px #888888;
+            border-radius: 20px;
+
+        }
+        img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+        }
+
+        .btn {
+            width: 200px;
+            height: 50px;
+            background-color: rgb(15, 110, 142);
+            color: white;
+            border-radius: 10px;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background-color: rgb(7, 89, 116);
+            color: white;
+            box-shadow: 10px 5px 20px #888888;
+            border-radius: 10px;
+            margin: 10px;
+        }
+
+        #container{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+    </div>
+</body>
+<script>
+    let card = [
+        { name: "nayan pun", date: "08/08/2014", age: 11, weight: 50, height: 100 },
+        { name: "bibash thapa mager", date: "00/00/0000", age: 25, weight: 100, height: 300 },
+        { name: "Nisha Jugjali Pun", date: "23/6/1992", age: 34, weight: 353, height: 432 },
+        { name: "Narayan Pun", date: "00/00/0000", age: 35, weight: 543, height: 321 },
+        { name: "Naman Pun", date: "17/7/2022", age: 3, weight: 43, height: 32 }
+    ]
+    let container = document.getElementById("container")
+    for (let i = 0; i < card.length; i++) {
+        container.innerHTML +=
+            `<div class="card">
+                <img src="luffygear5.jpg" alt="luffygear5_lol">
+                <h2 id="name">${card[i].name}
+                </h2>
+                <div class="info">
+                    <h3>
+                        Date:<span id="date">${card[i].date}</span>
+                    </h3>
+
+                    <h3>
+                        Age:<span id="age">${card[i].age}</span>
+                    </h3>
+
+                    <h3>
+                        weight:<span id="weight">${card[i].weight}</span>
+                    </h3>
+
+                    <h3>
+                        height:<span id="height">${card[i].height}</span>
+                    </h3>
+                </div>
+                <button class="btn">
+                Send message
+            </button>
+            </div>
+            `
+            
+    }
+
+
+
+
+    // document.getElementById("name").innerText = card.name
+    // document.getElementById("date").innerText = card.date
+    // document.getElementById("age").innerText = card.age
+    // document.getElementById("weight").innerText = card.weight
+    // document.getElementById("height").innerText = card.height
+</script>
+
+</html>

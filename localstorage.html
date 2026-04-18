@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="input">
+    <p id="res"></p>
+    <button onclick="holder()">submit</button>
+</body>
+<script>
+    let array = []
+    function holder() {
+        let inpput = document.getElementById("input").value;
+
+        array.push(inpput)
+
+        localStorage.setItem("name", array)
+
+        document.getElementById("res").innerText = localStorage.getItem("name")
+    }
+</script>
+</html>
